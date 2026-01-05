@@ -13,14 +13,14 @@ export const Header = () => {
   ];
 
   return (
-    <header className="bg-white border-b border-gray-200">
+    <header className="bg-background-card border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+          <Link href="/" className="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+            <div className="w-9 h-9 bg-primary rounded-xl flex items-center justify-center shadow-sm hover:bg-primary-hover transition-colors">
               <span className="text-white font-bold text-lg">B</span>
             </div>
-            <span className="text-xl font-bold text-gray-900">Budget Planner</span>
+            <span className="text-xl font-bold text-foreground">Budget Planner</span>
           </Link>
 
           <nav className="flex items-center space-x-1">
@@ -29,10 +29,10 @@ export const Header = () => {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+                  "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-150",
                   pathname === item.href
-                    ? "bg-blue-100 text-blue-700"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                    ? "bg-primary-light text-primary shadow-sm"
+                    : "text-foreground-muted hover:text-foreground hover:bg-background-hover"
                 )}
               >
                 {item.label}

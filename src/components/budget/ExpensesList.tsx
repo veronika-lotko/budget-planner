@@ -50,13 +50,9 @@ export const ExpensesList = ({ expenses, monthId }: ExpensesListProps) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-medium text-gray-600">Monthly Expenses</h3>
-        <div className="flex items-center gap-4 text-xs text-gray-500">
-          <span>ITEM</span>
-          <span>AMOUNT</span>
-        </div>
+    <div className="bg-background-card rounded-xl shadow-sm border border-border p-4 hover:shadow-md transition-shadow">
+      <div className="mb-4">
+        <h3 className="text-sm font-semibold text-foreground-muted uppercase tracking-wide">Monthly Expenses</h3>
       </div>
 
       <div className="space-y-1">
@@ -65,26 +61,31 @@ export const ExpensesList = ({ expenses, monthId }: ExpensesListProps) => {
         ))}
 
         {isAdding ? (
-          <div className="flex items-center gap-2 py-2 px-3 bg-green-50 rounded-lg mt-2">
+          <div className="flex items-center gap-2 py-2 px-3 bg-expense-light rounded-lg mt-2">
             <input
               type="text"
               placeholder="Expense name"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="flex-1 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="flex-1 px-2 py-1.5 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-expense focus:border-transparent text-sm"
               autoFocus
             />
-            <span className="text-gray-400">€</span>
-            <input
-              type="number"
-              placeholder="0.00"
-              value={newAmount}
-              onChange={(e) => setNewAmount(e.target.value)}
-              onKeyDown={handleKeyDown}
-              className="w-24 px-2 py-1 border border-gray-300 rounded text-right focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
-            <button onClick={handleAddExpense} className="p-1 text-green-600 hover:bg-green-100 rounded">
+            <div className="relative">
+              <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-foreground-subtle text-sm">€</span>
+              <input
+                type="number"
+                placeholder="0.00"
+                value={newAmount}
+                onChange={(e) => setNewAmount(e.target.value)}
+                onKeyDown={handleKeyDown}
+                className="w-28 pl-6 pr-2 py-1.5 border border-border rounded-md text-right focus:outline-none focus:ring-2 focus:ring-expense focus:border-transparent text-sm"
+              />
+            </div>
+            <button
+              onClick={handleAddExpense}
+              className="p-1.5 text-primary hover:bg-primary-light rounded-md transition-all hover:scale-105 active:scale-95"
+            >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path
                   fillRule="evenodd"
@@ -99,7 +100,7 @@ export const ExpensesList = ({ expenses, monthId }: ExpensesListProps) => {
                 setNewAmount("");
                 setIsAdding(false);
               }}
-              className="p-1 text-gray-400 hover:bg-gray-100 rounded"
+              className="p-1.5 text-foreground-subtle hover:bg-background-hover rounded-md transition-all hover:scale-105 active:scale-95"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path
@@ -113,7 +114,7 @@ export const ExpensesList = ({ expenses, monthId }: ExpensesListProps) => {
         ) : (
           <button
             onClick={() => setIsAdding(true)}
-            className="flex items-center gap-2 w-full py-2 px-3 text-gray-500 hover:text-gray-700 hover:bg-gray-50 rounded-lg transition-colors mt-2"
+            className="flex items-center gap-2 w-full py-2.5 px-3 text-foreground-muted hover:text-expense hover:bg-expense-light rounded-lg transition-all duration-150 mt-2 font-medium"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
               <path
@@ -127,13 +128,13 @@ export const ExpensesList = ({ expenses, monthId }: ExpensesListProps) => {
         )}
       </div>
 
-      <div className="flex items-center gap-6 mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
+      <div className="flex items-center gap-6 mt-4 pt-4 border-t border-border text-xs text-foreground-muted">
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 bg-pink-100 rounded"></div>
+          <div className="w-3 h-3 bg-expense-completed-light rounded"></div>
           <span>Completed</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 bg-white border border-gray-200 rounded"></div>
+          <div className="w-3 h-3 bg-background-card border border-border rounded"></div>
           <span>Planned</span>
         </div>
       </div>

@@ -80,39 +80,37 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-medium text-gray-600">Monthly Income</h3>
-        <div className="flex items-center gap-4 text-xs text-gray-500">
-          <span>ITEM</span>
-          <span>AMOUNT</span>
-        </div>
+    <div className="bg-background-card rounded-xl shadow-sm border border-border p-4 hover:shadow-md transition-shadow">
+      <div className="mb-4">
+        <h3 className="text-sm font-semibold text-foreground-muted uppercase tracking-wide">Monthly Income</h3>
       </div>
 
       <div className="space-y-1">
         {sortedIncomes.map((income) => (
           <div key={income.id}>
             {editingId === income.id ? (
-              <div className="flex items-center gap-2 py-2 px-3 bg-blue-50 rounded-lg">
+              <div className="flex items-center gap-2 py-2 px-3 bg-secondary-light rounded-lg">
                 <input
                   type="text"
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
                   onKeyDown={(e) => handleKeyDown(e, () => handleSaveEdit(income))}
-                  className="flex-1 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="flex-1 px-2 py-1.5 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent text-sm"
                   autoFocus
                 />
-                <span className="text-gray-400">€</span>
-                <input
-                  type="number"
-                  value={editAmount}
-                  onChange={(e) => setEditAmount(e.target.value)}
-                  onKeyDown={(e) => handleKeyDown(e, () => handleSaveEdit(income))}
-                  className="w-24 px-2 py-1 border border-gray-300 rounded text-right focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
+                <div className="relative">
+                  <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-foreground-subtle text-sm">€</span>
+                  <input
+                    type="number"
+                    value={editAmount}
+                    onChange={(e) => setEditAmount(e.target.value)}
+                    onKeyDown={(e) => handleKeyDown(e, () => handleSaveEdit(income))}
+                    className="w-28 pl-6 pr-2 py-1.5 border border-border rounded-md text-right focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent text-sm"
+                  />
+                </div>
                 <button
                   onClick={() => handleSaveEdit(income)}
-                  className="p-1 text-green-600 hover:bg-green-100 rounded"
+                  className="p-1.5 text-primary hover:bg-primary-light rounded-md transition-all hover:scale-105 active:scale-95"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                     <path
@@ -122,7 +120,10 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
                     />
                   </svg>
                 </button>
-                <button onClick={() => setEditingId(null)} className="p-1 text-gray-400 hover:bg-gray-100 rounded">
+                <button
+                  onClick={() => setEditingId(null)}
+                  className="p-1.5 text-foreground-subtle hover:bg-background-hover rounded-md transition-all hover:scale-105 active:scale-95"
+                >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                     <path
                       fillRule="evenodd"
@@ -133,20 +134,19 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
                 </button>
               </div>
             ) : (
-              <div className="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-green-50 transition-colors group">
-                <div className="w-3 h-3 rounded-full bg-green-500"></div>
+              <div className="flex items-center gap-3 py-2.5 px-3 rounded-lg hover:bg-income-light transition-all duration-150">
+                <div className="w-2.5 h-2.5 rounded-full bg-income flex-shrink-0"></div>
 
-                <span className="flex-1 text-gray-900">{income.name}</span>
+                <span className="flex-1 text-foreground font-medium">{income.name}</span>
 
-                <span className="text-gray-400 mr-1">€</span>
-                <span className="w-20 text-right font-medium text-green-600">
-                  {income.amount.toLocaleString("de-DE", { minimumFractionDigits: 2 })}
+                <span className="font-semibold text-income tabular-nums min-w-[100px] text-right">
+                  €{income.amount.toLocaleString("de-DE", { minimumFractionDigits: 2 })}
                 </span>
 
-                <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="flex items-center gap-1 ml-2">
                   <button
                     onClick={() => handleStartEdit(income)}
-                    className="p-1 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded"
+                    className="p-1.5 text-foreground-subtle hover:text-secondary hover:bg-secondary-light rounded-md transition-all duration-150 hover:scale-110 active:scale-95"
                     title="Edit"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
@@ -155,7 +155,7 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
                   </button>
                   <button
                     onClick={() => handleDelete(income.id)}
-                    className="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
+                    className="p-1.5 text-foreground-subtle hover:text-danger hover:bg-danger-light rounded-md transition-all duration-150 hover:scale-110 active:scale-95"
                     title="Delete"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
@@ -173,26 +173,31 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
         ))}
 
         {isAdding ? (
-          <div className="flex items-center gap-2 py-2 px-3 bg-green-50 rounded-lg mt-2">
+          <div className="flex items-center gap-2 py-2 px-3 bg-income-light rounded-lg mt-2">
             <input
               type="text"
               placeholder="Income source name"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               onKeyDown={(e) => handleKeyDown(e, handleAddIncome)}
-              className="flex-1 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="flex-1 px-2 py-1.5 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-income focus:border-transparent text-sm"
               autoFocus
             />
-            <span className="text-gray-400">€</span>
-            <input
-              type="number"
-              placeholder="0.00"
-              value={newAmount}
-              onChange={(e) => setNewAmount(e.target.value)}
-              onKeyDown={(e) => handleKeyDown(e, handleAddIncome)}
-              className="w-24 px-2 py-1 border border-gray-300 rounded text-right focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
-            <button onClick={handleAddIncome} className="p-1 text-green-600 hover:bg-green-100 rounded">
+            <div className="relative">
+              <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-foreground-subtle text-sm">€</span>
+              <input
+                type="number"
+                placeholder="0.00"
+                value={newAmount}
+                onChange={(e) => setNewAmount(e.target.value)}
+                onKeyDown={(e) => handleKeyDown(e, handleAddIncome)}
+                className="w-28 pl-6 pr-2 py-1.5 border border-border rounded-md text-right focus:outline-none focus:ring-2 focus:ring-income focus:border-transparent text-sm"
+              />
+            </div>
+            <button
+              onClick={handleAddIncome}
+              className="p-1.5 text-income hover:bg-primary-light rounded-md transition-all hover:scale-105 active:scale-95"
+            >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path
                   fillRule="evenodd"
@@ -207,7 +212,7 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
                 setNewAmount("");
                 setIsAdding(false);
               }}
-              className="p-1 text-gray-400 hover:bg-gray-100 rounded"
+              className="p-1.5 text-foreground-subtle hover:bg-background-hover rounded-md transition-all hover:scale-105 active:scale-95"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path
@@ -221,7 +226,7 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
         ) : (
           <button
             onClick={() => setIsAdding(true)}
-            className="flex items-center gap-2 w-full py-2 px-3 text-gray-500 hover:text-green-700 hover:bg-green-50 rounded-lg transition-colors mt-2"
+            className="flex items-center gap-2 w-full py-2.5 px-3 text-foreground-muted hover:text-income hover:bg-income-light rounded-lg transition-all duration-150 mt-2 font-medium"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
               <path
@@ -236,9 +241,9 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
       </div>
 
       {incomes.length > 0 && (
-        <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
-          <span className="font-medium text-gray-600">Total Income</span>
-          <span className="text-lg font-bold text-green-600">
+        <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
+          <span className="font-semibold text-foreground-muted">Total Income</span>
+          <span className="text-lg font-bold text-income">
             € {totalIncome.toLocaleString("de-DE", { minimumFractionDigits: 2 })}
           </span>
         </div>
