@@ -54,24 +54,29 @@ export const ExpenseItem = ({ expense, monthId }: ExpenseItemProps) => {
 
   if (isEditing) {
     return (
-      <div className="flex items-center gap-2 py-2 px-3 bg-blue-50 rounded-lg">
+      <div className="flex items-center gap-2 py-2 px-3 bg-secondary-light rounded-lg">
         <input
           type="text"
           value={editName}
           onChange={(e) => setEditName(e.target.value)}
           onKeyDown={handleKeyDown}
-          className="flex-1 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 px-2 py-1.5 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent text-sm"
           autoFocus
         />
-        <span className="text-gray-400">€</span>
-        <input
-          type="number"
-          value={editAmount}
-          onChange={(e) => setEditAmount(e.target.value)}
-          onKeyDown={handleKeyDown}
-          className="w-24 px-2 py-1 border border-gray-300 rounded text-right focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-        <button onClick={handleSaveEdit} className="p-1 text-green-600 hover:bg-green-100 rounded">
+        <div className="relative">
+          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-foreground-subtle text-sm">€</span>
+          <input
+            type="number"
+            value={editAmount}
+            onChange={(e) => setEditAmount(e.target.value)}
+            onKeyDown={handleKeyDown}
+            className="w-28 pl-6 pr-2 py-1.5 border border-border rounded-md text-right focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent text-sm"
+          />
+        </div>
+        <button
+          onClick={handleSaveEdit}
+          className="p-1.5 text-primary hover:bg-primary-light rounded-md transition-all hover:scale-105 active:scale-95"
+        >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
             <path
               fillRule="evenodd"
@@ -86,7 +91,7 @@ export const ExpenseItem = ({ expense, monthId }: ExpenseItemProps) => {
             setEditAmount(expense.amount.toString());
             setIsEditing(false);
           }}
-          className="p-1 text-gray-400 hover:bg-gray-100 rounded"
+          className="p-1.5 text-foreground-subtle hover:bg-background-hover rounded-md transition-all hover:scale-105 active:scale-95"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
             <path
@@ -103,15 +108,15 @@ export const ExpenseItem = ({ expense, monthId }: ExpenseItemProps) => {
   return (
     <div
       className={cn(
-        "flex items-center gap-3 py-2 px-3 rounded-lg transition-colors group",
-        expense.isCompleted ? "bg-pink-50" : "hover:bg-gray-50"
+        "flex items-center gap-3 py-2.5 px-3 rounded-lg transition-all duration-150",
+        expense.isCompleted ? "bg-expense-completed-light" : "hover:bg-background-hover"
       )}
     >
       <button
         onClick={handleToggle}
         className={cn(
-          "w-5 h-5 rounded border-2 flex items-center justify-center transition-colors",
-          expense.isCompleted ? "bg-green-500 border-green-500 text-white" : "border-gray-300 hover:border-gray-400"
+          "w-5 h-5 rounded border-2 flex items-center justify-center transition-all duration-150 flex-shrink-0 hover:scale-110 active:scale-95",
+          expense.isCompleted ? "bg-primary border-primary text-white" : "border-border-hover hover:border-primary"
         )}
       >
         {expense.isCompleted && (
@@ -125,18 +130,23 @@ export const ExpenseItem = ({ expense, monthId }: ExpenseItemProps) => {
         )}
       </button>
 
-      <span className={cn("flex-1", expense.isCompleted ? "text-teal-600" : "text-gray-900")}>{expense.name}</span>
-
-      {/* Amount */}
-      <span className="text-gray-400 mr-1">€</span>
-      <span className={cn("w-20 text-right font-medium", expense.isCompleted ? "text-teal-600" : "text-gray-900")}>
-        {expense.amount.toLocaleString("de-DE", { minimumFractionDigits: 2 })}
+      <span className={cn("flex-1 font-medium", expense.isCompleted ? "text-expense-completed" : "text-foreground")}>
+        {expense.name}
       </span>
 
-      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+      <span
+        className={cn(
+          "font-semibold tabular-nums min-w-[100px] text-right",
+          expense.isCompleted ? "text-expense-completed" : "text-foreground"
+        )}
+      >
+        €{expense.amount.toLocaleString("de-DE", { minimumFractionDigits: 2 })}
+      </span>
+
+      <div className="flex items-center gap-1 ml-2">
         <button
           onClick={() => setIsEditing(true)}
-          className="p-1 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded"
+          className="p-1.5 text-foreground-subtle hover:text-secondary hover:bg-secondary-light rounded-md transition-all duration-150 hover:scale-110 active:scale-95"
           title="Edit"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
@@ -145,7 +155,7 @@ export const ExpenseItem = ({ expense, monthId }: ExpenseItemProps) => {
         </button>
         <button
           onClick={handleDelete}
-          className="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
+          className="p-1.5 text-foreground-subtle hover:text-danger hover:bg-danger-light rounded-md transition-all duration-150 hover:scale-110 active:scale-95"
           title="Delete"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
