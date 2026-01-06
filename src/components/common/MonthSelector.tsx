@@ -42,7 +42,7 @@ export const MonthSelector = ({ currentMonth, currentYear, onChange }: MonthSele
     <div className="flex items-center justify-center gap-4 bg-white rounded-xl shadow-sm border border-gray-100 px-6 py-4">
       <button
         onClick={handlePrevMonth}
-        className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+        className="p-2 hover:bg-gray-100 hover:cursor-pointer rounded-lg transition-colors"
         aria-label="Previous month"
       >
         <svg
@@ -66,7 +66,7 @@ export const MonthSelector = ({ currentMonth, currentYear, onChange }: MonthSele
 
       <button
         onClick={handleNextMonth}
-        className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+        className="p-2 hover:bg-gray-100 hover:cursor-pointer rounded-lg transition-colors"
         aria-label="Next month"
       >
         <svg

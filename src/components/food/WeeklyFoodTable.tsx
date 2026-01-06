@@ -78,7 +78,7 @@ export const WeeklyFoodTable = ({ member, monthId, data }: WeeklyFoodTableProps)
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="bg-pink-100">
+            <tr className="bg-purple-100">
               <th className="px-4 py-2 text-left">
                 <span className="text-xs font-medium text-gray-500">€</span>
                 <span className="ml-2 font-semibold text-gray-900">
@@ -86,10 +86,10 @@ export const WeeklyFoodTable = ({ member, monthId, data }: WeeklyFoodTableProps)
                 </span>
               </th>
               <th className="px-4 py-2 text-center">
-                <span className="text-xs font-semibold text-red-600">Date</span>
+                <span className="text-xs font-semibold text-purple-600">Week</span>
               </th>
               <th className="px-4 py-2 text-center">
-                <span className="text-xs font-semibold text-red-600">Food</span>
+                <span className="text-xs font-semibold text-purple-600">Food</span>
               </th>
               <th className="px-4 py-2 text-center">
                 <span className="text-xs font-medium text-gray-400">Exp</span>

@@ -18,7 +18,7 @@ export const Header = () => {
         <div className="flex justify-between items-center h-16">
           <Link href="/" className="flex items-center space-x-2 hover:opacity-80 transition-opacity">
             <div className="w-9 h-9 bg-primary rounded-xl flex items-center justify-center shadow-sm hover:bg-primary-hover transition-colors">
-              <span className="text-white font-bold text-lg">B</span>
+              <span className="text-white font-bold text-lg">BP</span>
             </div>
             <span className="text-xl font-bold text-foreground">Budget Planner</span>
           </Link>

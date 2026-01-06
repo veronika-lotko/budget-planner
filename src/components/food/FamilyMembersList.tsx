@@ -10,7 +10,7 @@ interface FamilyMembersListProps {
   members: FamilyMember[];
 }
 
-const MEMBER_COLORS = ["#ec4899", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ef4444"];
+const MEMBER_COLORS = ["#fbb3d7", "#cfb1f5", "#97d1fa"];
 
 export const FamilyMembersList = ({ members }: FamilyMembersListProps) => {
   const dispatch = useAppDispatch();

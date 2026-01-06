@@ -12,9 +12,9 @@
   --color-foreground-subtle: #94a3b8;
   
   /* Brand colors */
-  --color-primary: #10b981;
-  --color-primary-hover: #059669;
-  --color-primary-light: #d1fae5;
+  --color-primary: #876EE6;
+  --color-primary-hover: #8779BB;
+  --color-primary-light: #f8fafc;
   
   --color-secondary: #3b82f6;
   --color-secondary-hover: #2563eb;
@@ -30,12 +30,12 @@
   --color-danger-light: #fee2e2;
   
   /* Income/Expense specific */
-  --color-income: #10b981;
-  --color-income-light: #d1fae5;
-  --color-expense: #f43f5e;
-  --color-expense-light: #ffe4e6;
-  --color-expense-completed: #14b8a6;
-  --color-expense-completed-light: #ccfbf1;
+  --color-income: #876EE6;
+  --color-income-light: #DED7FF;
+  --color-expense: #886EE6;
+  --color-expense-light: #DED7FF;
+  --color-expense-completed: #886EE6;
+  --color-expense-completed-light: #DED7FF;
   
   /* Border colors */
   --color-border: #e2e8f0;
@@ -57,6 +57,10 @@ button, a, [role="button"] {
 
 /* Focus styles for accessibility */
 button:focus-visible, a:focus-visible, input:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: 1px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+button:hover, a:hover, [role="button"]:hover {
+  cursor: pointer;
 }

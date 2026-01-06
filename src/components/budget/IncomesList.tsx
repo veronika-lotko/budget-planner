@@ -89,7 +89,7 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
         {sortedIncomes.map((income) => (
           <div key={income.id}>
             {editingId === income.id ? (
-              <div className="flex items-center gap-2 py-2 px-3 bg-secondary-light rounded-lg">
+              <div className="flex items-center gap-2 py-2 px-3 rounded-lg">
                 <input
                   type="text"
                   value={editName}
@@ -110,7 +110,7 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
                 </div>
                 <button
                   onClick={() => handleSaveEdit(income)}
-                  className="p-1.5 text-primary hover:bg-primary-light rounded-md transition-all hover:scale-105 active:scale-95"
+                  className="p-1.5 text-primary rounded-md transition-all hover:scale-105 active:scale-95"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                     <path
@@ -122,7 +122,7 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
                 </button>
                 <button
                   onClick={() => setEditingId(null)}
-                  className="p-1.5 text-foreground-subtle hover:bg-background-hover rounded-md transition-all hover:scale-105 active:scale-95"
+                  className="p-1.5 text-foreground-subtle rounded-md transition-all hover:scale-105 active:scale-95"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                     <path
@@ -134,7 +134,7 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
                 </button>
               </div>
             ) : (
-              <div className="flex items-center gap-3 py-2.5 px-3 rounded-lg hover:bg-income-light transition-all duration-150">
+              <div className="flex items-center gap-3 py-2.5 px-3 rounded-lg transition-all duration-150">
                 <div className="w-2.5 h-2.5 rounded-full bg-income flex-shrink-0"></div>
 
                 <span className="flex-1 text-foreground font-medium">{income.name}</span>
@@ -226,7 +226,7 @@ export const IncomesList = ({ incomes, monthId }: IncomesListProps) => {
         ) : (
           <button
             onClick={() => setIsAdding(true)}
-            className="flex items-center gap-2 w-full py-2.5 px-3 text-foreground-muted hover:text-income hover:bg-income-light rounded-lg transition-all duration-150 mt-2 font-medium"
+            className="flex items-center gap-2 w-full py-2.5 px-3 text-foreground-muted hover:text-income rounded-lg transition-all duration-150 mt-2 font-medium hover:bg-income-light "
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
               <path
